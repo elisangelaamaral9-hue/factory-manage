@@ -69,6 +69,10 @@
         <artifactId>spring-boot-maven-plugin</artifactId>
         <configuration>
           <mainClass>com.gupy.platform.production.ProductionApplication</mainClass>
+          <!-- Fork a new JVM for spring-boot:run to avoid classpath issues in some shells -->
+          <fork>true</fork>
+          <!-- Ensure resources from target/classes are added to the classpath -->
+          <addResources>true</addResources>
         </configuration>
         <executions>
           <execution>
@@ -79,6 +83,18 @@
         </executions>
       </plugin>
     </plugins>
+      <pluginManagement>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.1.0</version>
+            <configuration>
+              <mainClass>com.gupy.platform.production.ProductionApplication</mainClass>
+            </configuration>
+          </plugin>
+        </plugins>
+      </pluginManagement>
   </build>
 
 </project>

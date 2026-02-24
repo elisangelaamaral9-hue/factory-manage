@@ -4,12 +4,14 @@ package com.gupy.platform.production.constant;
  * Constants for the Production API.
  * Centralizes all magic strings used throughout the application.
  */
-public class ApiConstants {
+public final class ApiConstants {
+
+    // Base API
+    public static final String API_PREFIX = "/api";
 
     // API Paths
-    public static final String API_PREFIX = "/api";
-    public static final String API_PRODUCTS_PATH = "/api/products";
-    public static final String API_RAW_MATERIALS_PATH = "/api/raw-materials";
+    public static final String API_PRODUCTS_PATH = API_PREFIX + "/products";
+    public static final String API_RAW_MATERIALS_PATH = API_PREFIX + "/raw-materials";
     public static final String SUGGEST_ENDPOINT = "/suggest";
 
     // Log Messages
@@ -35,6 +37,6 @@ public class ApiConstants {
     public static final String UNEXPECTED_ERROR = "An unexpected error occurred";
 
     private ApiConstants() {
-        throw new AssertionError("Cannot instantiate ApiConstants");
+        throw new UnsupportedOperationException("Utility class");
     }
 }

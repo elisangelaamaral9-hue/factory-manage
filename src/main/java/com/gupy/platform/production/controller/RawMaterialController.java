@@ -1,5 +1,6 @@
 package com.gupy.platform.production.controller;
 
+import com.gupy.platform.production.constant.ApiConstants;
 import com.gupy.platform.production.domain.RawMaterial;
 import com.gupy.platform.production.dto.RawMaterialRequestDTO;
 import com.gupy.platform.production.dto.RawMaterialResponseDTO;
@@ -19,7 +20,7 @@ import java.util.stream.Collectors;
  * Provides endpoints for CRUD operations on raw materials.
  */
 @RestController
-@RequestMapping("/api/raw-materials")
+@RequestMapping(ApiConstants.API_RAW_MATERIALS_PATH)
 public class RawMaterialController {
 
     private static final Logger logger = LoggerFactory.getLogger(RawMaterialController.class);
