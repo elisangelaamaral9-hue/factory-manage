@@ -1,104 +1,96 @@
-# Production Optimizer - Backend
+🏭 Production Platform – Full Stack Application
+📖 Sobre o Projeto
 
-Backend Spring Boot para otimização de produção. Calcula planos de produção otimizados baseado em preço unitário e disponibilidade de matérias-primas.
+Aplicação Full Stack desenvolvida para gerenciamento de produtos e sugestão de produção com base no estoque disponível de matérias-primas.
 
-## 🚀 Features
+O sistema prioriza produtos com maior valor unitário e calcula automaticamente a quantidade máxima possível de produção.
 
-- ✅ CRUD de Produtos e Matérias-Primas
-- ✅ Sugestão automática de produção otimizada
-- ✅ Validação completa de entrada
-- ✅ Logging estruturado
-- ✅ Testes unitários
-- ✅ H2 Database (desenvolvimento)
-- ✅ API REST documentada
+🧰 Tecnologias Utilizadas
 
-## 📋 Requisitos
+🔹 Backend
 
-- Java 17+
-- Maven 3.8+
+Java 17
+Spring Boot
+Spring Data JPA
+H2 Database
+Lombok
+Maven
 
-## 🛠️ Instalação
+🔹 Frontend
 
-```bash
-git clone <repository>
-cd factory-backend-gupy
-mvn clean install
-```
+Vue + Vite 
+JavaScript / TypeScript
+Tailwind CSS
+HTML5
 
-## ▶️ Executando
+🎨 Estilização
 
-A aplicação inicia em: **http://localhost:8080**
+A interface foi construída utilizando Tailwind CSS, garantindo:
 
-### Opção 1: Scripts de Execução (Mais Fácil)
+Layout responsivo
+Componentização visual limpa
+Utilização de utility classes
+Organização visual moderna
 
-**Windows:**
-```bash
-run.bat
-```
+📂 Estrutura do Projeto
+backend/
+  controller/
+  service/
+  repository/
+  domain/
+  dto/
+  mapper/
 
-**Linux/Mac:**
-```bash
-chmod +x run.sh
-./run.sh
-```
+frontend/
+  src/
+  components/
+  
+🚀 Como Executar o Projeto
 
-### Opção 2: Rodar com Maven Spring Boot Plugin
-
-```bash
+▶ Backend
 mvn spring-boot:run
-```
 
-### Opção 3: Rodar JAR Compilado Manualmente
+Ou execute a classe ProductionApplication.
 
-```bash
-cd factory-backend-gupy
-mvn clean package -DskipTests
-java -jar target/production-optimizer-*.jar
-```
+API disponível em:
+http://localhost:8080/api/products
 
-## 📚 API Endpoints
+H2 Console:
+http://localhost:8080/h2-console
 
-A API fornece endpoints REST para gerenciar Produtos e Matérias-Primas.
+▶ Frontend
 
-Para uma documentação detalhada com exemplos de requisição/resposta, validações e status codes, por favor, consulte o arquivo **API_DOCUMENTATION.md**.
+npm install
+npm run dev
 
-## 🗄️ Banco de Dados
+Aplicação disponível em:
+http://localhost:5173
 
-**Tipo:** H2 (em memória para desenvolvimento)
+🔌 Endpoints Principais
 
-**Acessar Console:** http://localhost:8080/h2-console
+Método	Endpoint	Descrição
+GET	/api/products	Lista todos os produtos
+POST	/api/products	Cria um novo produto
+PUT	/api/products/{id}	Atualiza produto
+DELETE	/api/products/{id}	Remove produto
+GET	/api/products/suggest	Sugestão de produção
 
-- **URL:** `jdbc:h2:mem:productiondb`
-- **Usuário:** `sa`
-- **Senha:** (vazio)
+🧠 Regras de Negócio
 
-## 🏗️ Arquitetura
-```
-src/main/java/com/gupy/platform/production/
-├── controller/          # REST Controllers
-├── domain/             # JPA Entities
-├── dto/                # Data Transfer Objects
-├── repository/         # JPA Repositories
-├── service/            # Business Logic
-└── ProductionApplication.java
-```
+Produtos com maior preço unitário têm prioridade na produção.
+A produção é limitada pelo estoque disponível.
+O cálculo é baseado na composição do produto (matérias-primas por unidade).
 
-## ✅ Testes
+🎯 Objetivo
 
-```bash
-mvn test
-```
+Projeto desenvolvido demonstrando:
 
-## 🔧 Stack
+Arquitetura em camadas (Controller → Service → Repository)
+Uso de DTO e Mapper
+Integração Frontend ↔ Backend
+Organização de código e boas práticas
+Versionamento com Git
 
-- Spring Boot 3.3.2
-- Spring Data JPA
-- Hibernate
-- H2 Database
-- Lombok
-- Jakarta Validation
-- Maven
+👩‍💻 Desenvolvido por
 
-## 📝 Licença
-
-MIT
+Elisângela Amaral
